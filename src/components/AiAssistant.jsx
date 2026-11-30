@@ -125,7 +125,6 @@ isSendingRef.current = true;
       lastUpdated: currentCity.lastUpdated || aqiRes?.lastUpdatedText,
       isStale: Boolean(aqiRes?.isStale),
       isLiveData: Boolean(currentCity.isLiveData),
-      // TODO(confirm): use the property the app really uses to mark demo data
       isDemo: Boolean(currentCity.isDemo || currentCity.isDemoData || /demo/i.test(String(currentCity.dataSource || ''))),
       isValidAqi: hasValidAqi
     };
@@ -224,17 +223,18 @@ isSendingRef.current = true;
       height: 'calc(100vh - 180px)',
       minHeight: '580px',
       maxHeight: '820px',
-      backgroundColor: '#FFFFFF',
+      backgroundColor: 'rgba(255, 255, 255, 0.80)',
+      backdropFilter: 'blur(16px)',
+      WebkitBackdropFilter: 'blur(16px)',
       borderRadius: '24px',
-      border: '1px solid #C5DDD7',
-      boxShadow: '0 8px 30px rgba(16, 46, 53, 0.08)',
+      border: '1px solid rgba(255, 255, 255, 0.9)',
+      boxShadow: '0 12px 38px rgba(16, 46, 53, 0.10)',
       overflow: 'hidden'
     }}>
       {/* Chat Header */}
-      <div style={{
+      <div className="shimmer-dark-banner" style={{
         padding: '16px 20px',
-        borderBottom: '1px solid #E2ECE9',
-        backgroundColor: '#102E35',
+        borderBottom: '1px solid rgba(141, 224, 195, 0.2)',
         color: '#FFFFFF',
         display: 'flex',
         alignItems: 'center',
@@ -323,8 +323,8 @@ isSendingRef.current = true;
       {/* Suggested Questions Quick Shelf (Section 9 Prompt Requirements) */}
       <div style={{
         padding: '10px 16px',
-        backgroundColor: '#F3F8F6',
-        borderBottom: '1px solid #E2ECE9',
+        backgroundColor: 'rgba(235, 248, 244, 0.65)',
+        borderBottom: '1px solid rgba(197, 221, 215, 0.6)',
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
@@ -377,7 +377,7 @@ isSendingRef.current = true;
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
-        backgroundColor: '#FAFCFB'
+        backgroundColor: 'rgba(250, 252, 251, 0.55)'
       }}>
         {messages.map((msg) => {
           const isUser = msg.sender === 'user';
@@ -584,8 +584,10 @@ isSendingRef.current = true;
       {/* Input Form Bar */}
       <form onSubmit={handleSubmit} style={{
         padding: '14px 18px',
-        backgroundColor: '#FFFFFF',
-        borderTop: '1px solid #E2ECE9',
+        backgroundColor: 'rgba(255, 255, 255, 0.85)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop: '1px solid rgba(197, 221, 215, 0.6)',
         display: 'flex',
         flexDirection: 'column',
         gap: '8px'

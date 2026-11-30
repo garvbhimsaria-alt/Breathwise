@@ -18,7 +18,8 @@ import {
   ArrowUpRight,
   SlidersHorizontal,
   RefreshCw,
-  AlertCircle
+  AlertCircle,
+  Home
 } from 'lucide-react';
 import { SCENARIO_PRESETS } from '../data/mockData';
 
@@ -55,6 +56,38 @@ export default function Dashboard({
   const isDataMissing = aqiResult.status === 'MISSING' || aqiResult.status === 'INVALID';
   const isDataStale = aqiResult.status === 'STALE';
 
+  // Circular SVG Arc Gauge geometry (260° sweep, open at bottom)
+  const gaugeRadius = 74;
+  const gaugeCircumference = 2 * Math.PI * gaugeRadius;
+  const gaugeArcLength = gaugeCircumference * (260 / 360);
+  const numericAqi = isDataMissing ? 0 : Math.min(Math.max(Number(aqiResult.aqi) || 0, 0), 500);
+  const gaugeFillFraction = isDataMissing ? 0 : Math.max(numericAqi / 500, numericAqi > 0 ? 0.06 : 0);
+  const gaugeFilledLength = gaugeArcLength * gaugeFillFraction;
+
+  // Theme helper for precaution cards (Teal, Sky Blue, Amber, Purple)
+  const getPrecautionTheme = (card, idx) => {
+    const key = `${card.id || ''} ${card.title || ''}`.toLowerCase();
+    if (key.includes('mask') || key.includes('outdoor')) {
+      return { accent: '#0D9488', iconBg: 'rgba(13, 148, 136, 0.12)', Icon: ShieldCheck };
+    }
+    if (key.includes('ventilation') || key.includes('window')) {
+      return { accent: '#0284C7', iconBg: 'rgba(2, 132, 199, 0.12)', Icon: Wind };
+    }
+    if (key.includes('exercise') || key.includes('physical') || key.includes('workout')) {
+      return { accent: '#D97706', iconBg: 'rgba(217, 119, 6, 0.12)', Icon: Activity };
+    }
+    if (key.includes('home') || key.includes('purifier') || key.includes('indoor')) {
+      return { accent: '#7C3AED', iconBg: 'rgba(124, 58, 237, 0.12)', Icon: Home };
+    }
+    const fallbacks = [
+      { accent: '#0D9488', iconBg: 'rgba(13, 148, 136, 0.12)', Icon: ShieldCheck },
+      { accent: '#0284C7', iconBg: 'rgba(2, 132, 199, 0.12)', Icon: Wind },
+      { accent: '#D97706', iconBg: 'rgba(217, 119, 6, 0.12)', Icon: Activity },
+      { accent: '#7C3AED', iconBg: 'rgba(124, 58, 237, 0.12)', Icon: Home }
+    ];
+    return fallbacks[idx % fallbacks.length];
+  };
+
   return (
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
@@ -67,10 +100,9 @@ export default function Dashboard({
         gap: '16px'
       }}>
         <div>
-          <h1 style={{
-            fontSize: '1.85rem',
+          <h1 className="heading-gradient" style={{
+            fontSize: '2.1rem',
             fontWeight: 800,
-            color: '#102E35',
             letterSpacing: '-0.03em',
             lineHeight: 1.2
           }}>
@@ -84,17 +116,23 @@ export default function Dashboard({
         {/* Location & Data Provenance Card */}
         <div 
           onClick={onOpenLocationModal}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenLocationModal(); } }}
+          aria-label={`Change location, currently set to ${currentCity.name}`}
           style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E2ECE9',
+            backgroundColor: 'rgba(255, 255, 255, 0.78)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            border: '1px solid rgba(255, 255, 255, 0.9)',
             borderRadius: '16px',
             padding: '10px 16px',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
-            boxShadow: 'var(--shadow-sm)',
+            boxShadow: '0 6px 24px rgba(16, 46, 53, 0.06)',
             cursor: 'pointer',
-            transition: 'border-color 0.15s ease'
+            transition: 'all 0.2s ease'
           }}
         >
           <div style={{
@@ -221,10 +259,8 @@ export default function Dashboard({
         className="card"
         style={{
           borderLeft: `6px solid ${aqiResult.color}`,
-          backgroundColor: '#FFFFFF',
           borderRadius: '24px',
-          padding: '28px',
-          boxShadow: '0 8px 30px rgba(16, 46, 53, 0.06)'
+          padding: '28px'
         }}
       >
         <div style={{
@@ -234,58 +270,111 @@ export default function Dashboard({
           alignItems: 'center'
         }} className="aqi-hero-grid">
           
-          {/* Left: AQI Number & Category Meter */}
+          {/* Left: AQI Number & Circular SVG Arc Gauge */}
           <div style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             textAlign: 'center',
-            padding: '20px',
-            borderRadius: '20px',
-            backgroundColor: aqiResult.bgColor,
-            border: `1.5px solid ${aqiResult.borderColor}`
+            padding: '22px 18px',
+            borderRadius: '22px',
+            background: `linear-gradient(160deg, ${aqiResult.bgColor} 0%, rgba(255, 255, 255, 0.85) 100%)`,
+            border: `1.5px solid ${aqiResult.borderColor}`,
+            boxShadow: `0 10px 28px ${aqiResult.color}18`
           }}>
             <div style={{
-              fontSize: '0.725rem',
+              fontSize: '0.7rem',
               fontWeight: 700,
               textTransform: 'uppercase',
-              letterSpacing: '0.04em',
+              letterSpacing: '0.05em',
               color: aqiResult.textColor,
-              marginBottom: '4px',
+              marginBottom: '8px',
               maxWidth: '220px',
-              lineHeight: 1.2
+              lineHeight: 1.25
             }}>
               {currentCity.isLiveData 
                 ? (currentCity.liveAqiLabel || 'BreatheWise AQI Estimate (CPCB methodology)') 
                 : 'CPCB Air Quality Index'}
             </div>
 
-            <div style={{
-              fontSize: isDataMissing ? '2.0rem' : '4.2rem',
-              fontWeight: 900,
-              lineHeight: 1.1,
-              color: aqiResult.color,
-              letterSpacing: '-0.04em',
-              margin: '8px 0'
-            }}>
-              {isDataMissing ? 'AQI Unavailable' : aqiResult.aqi}
+            <div style={{ position: 'relative', width: '184px', height: '164px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg
+                width="184"
+                height="184"
+                viewBox="0 0 184 184"
+                aria-hidden="true"
+                style={{ overflow: 'visible' }}
+              >
+                {/* Background Track Arc */}
+                <circle
+                  cx="92"
+                  cy="92"
+                  r={gaugeRadius}
+                  fill="none"
+                  stroke="rgba(16, 46, 53, 0.09)"
+                  strokeWidth="13"
+                  strokeLinecap="round"
+                  strokeDasharray={`${gaugeArcLength} ${gaugeCircumference}`}
+                  transform="rotate(140 92 92)"
+                />
+                {/* Active AQI Arc */}
+                {!isDataMissing && (
+                  <circle
+                    cx="92"
+                    cy="92"
+                    r={gaugeRadius}
+                    fill="none"
+                    stroke={aqiResult.color}
+                    strokeWidth="13"
+                    strokeLinecap="round"
+                    strokeDasharray={`${gaugeFilledLength} ${gaugeCircumference}`}
+                    transform="rotate(140 92 92)"
+                    style={{
+                      filter: `drop-shadow(0 0 8px ${aqiResult.color}66)`,
+                      transition: 'stroke-dasharray 0.7s cubic-bezier(0.16, 1, 0.3, 1)'
+                    }}
+                  />
+                )}
+              </svg>
+
+              {/* Center Metric & Category Badge */}
+              <div style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                paddingTop: '10px'
+              }}>
+                <div style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: isDataMissing ? '1.35rem' : '3.35rem',
+                  fontWeight: 800,
+                  lineHeight: 1.05,
+                  color: aqiResult.color,
+                  letterSpacing: '-0.04em'
+                }}>
+                  {isDataMissing ? 'Unavailable' : aqiResult.aqi}
+                </div>
+
+                <div style={{
+                  fontSize: '0.825rem',
+                  fontWeight: 800,
+                  color: aqiResult.textColor,
+                  padding: '3px 12px',
+                  borderRadius: '9999px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.92)',
+                  boxShadow: '0 2px 8px rgba(16, 46, 53, 0.08)',
+                  border: `1px solid ${aqiResult.borderColor}`,
+                  marginTop: '6px'
+                }}>
+                  {aqiResult.category}
+                </div>
+              </div>
             </div>
 
-            <div style={{
-              fontSize: '0.95rem',
-              fontWeight: 800,
-              color: aqiResult.textColor,
-              padding: '4px 14px',
-              borderRadius: '9999px',
-              backgroundColor: '#FFFFFF',
-              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.05)',
-              border: `1px solid ${aqiResult.borderColor}`,
-              marginBottom: '8px'
-            }}>
-              {aqiResult.category}
-            </div>
-
-            <div style={{ fontSize: '0.775rem', color: aqiResult.textColor, fontWeight: 500 }}>
+            <div style={{ fontSize: '0.775rem', color: aqiResult.textColor, fontWeight: 500, marginTop: '4px' }}>
               {aqiResult.valid ? (
                 <>Primary concern: <strong>{currentCity.primaryPollutant || 'Particulates'}</strong>{currentCity.liveSubIndices && currentCity.primaryPollutant ? ` (Sub-index ${currentCity.liveSubIndices[currentCity.primaryPollutant.toLowerCase().replace(/[^a-z0-9]/g, '')] ?? aqiResult.aqi})` : ''}</>
               ) : (
@@ -561,63 +650,98 @@ export default function Dashboard({
           gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
           gap: '16px'
         }}>
-          {precautionCards.map((card) => (
-            <div key={card.id} className="card" style={{ padding: '20px', borderRadius: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase' }}>
-                    {card.title}
+          {precautionCards.map((card, idx) => {
+            const theme = getPrecautionTheme(card, idx);
+            const CardIcon = theme.Icon;
+            return (
+              <div
+                key={card.id}
+                className="card card-interactive"
+                style={{
+                  padding: '20px',
+                  borderRadius: '18px',
+                  borderLeft: `4px solid ${theme.accent}`,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <div style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '10px',
+                        backgroundColor: theme.iconBg,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}>
+                        <CardIcon size={18} color={theme.accent} />
+                      </div>
+                      <div style={{ fontSize: '0.725rem', fontWeight: 700, color: '#3D5A60', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        {card.title}
+                      </div>
+                    </div>
+                    <span style={{
+                      fontSize: '0.675rem',
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: '9999px',
+                      backgroundColor: card.severity === 'emergency' ? '#FEF2F2' : (card.severity === 'high' ? '#FFF7ED' : '#F3F8F6'),
+                      color: card.severity === 'emergency' ? '#7F1D1D' : (card.severity === 'high' ? '#C2410C' : '#102E35'),
+                      border: '1px solid #E2ECE9',
+                      whiteSpace: 'nowrap'
+                    }}>
+                      {card.status}
+                    </span>
                   </div>
-                  <span style={{
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    padding: '2px 8px',
-                    borderRadius: '9999px',
-                    backgroundColor: card.severity === 'emergency' ? '#FEF2F2' : (card.severity === 'high' ? '#FFF7ED' : '#F3F8F6'),
-                    color: card.severity === 'emergency' ? '#7F1D1D' : (card.severity === 'high' ? '#C2410C' : '#102E35'),
-                    border: '1px solid #E2ECE9'
-                  }}>
-                    {card.status}
-                  </span>
+
+                  <div style={{ fontSize: '0.925rem', fontWeight: 700, color: '#102E35', marginBottom: '8px', lineHeight: 1.4 }}>
+                    {card.action}
+                  </div>
+
+                  <p style={{ fontSize: '0.8rem', color: '#3D5A60', lineHeight: 1.45, marginBottom: '10px' }}>
+                    <strong>Why?</strong> {card.reason}
+                  </p>
                 </div>
 
-                <div style={{ fontSize: '0.925rem', fontWeight: 700, color: '#102E35', marginBottom: '8px', lineHeight: 1.4 }}>
-                  {card.action}
+                <div style={{
+                  backgroundColor: 'rgba(243, 248, 246, 0.85)',
+                  borderRadius: '10px',
+                  padding: '8px 10px',
+                  fontSize: '0.75rem',
+                  color: '#6B878D',
+                  border: '1px solid rgba(226, 236, 233, 0.8)'
+                }}>
+                  <span style={{ fontWeight: 600, color: '#20464A' }}>Alternative: </span>
+                  <span>{card.alternative}</span>
                 </div>
-
-                <p style={{ fontSize: '0.8rem', color: '#3D5A60', lineHeight: 1.45, marginBottom: '10px' }}>
-                  <strong>Why?</strong> {card.reason}
-                </p>
               </div>
-
-              <div style={{
-                backgroundColor: '#F3F8F6',
-                borderRadius: '8px',
-                padding: '8px 10px',
-                fontSize: '0.75rem',
-                color: '#6B878D'
-              }}>
-                <span style={{ fontWeight: 600, color: '#20464A' }}>Alternative: </span>
-                <span>{card.alternative}</span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
       {/* Prominent Shortcut to the AI Assistant */}
       <div 
+        className="shimmer-dark-banner"
         style={{
-          backgroundColor: '#102E35',
           borderRadius: '24px',
           padding: '28px',
           color: '#FFFFFF',
-          border: '1px solid #20464A',
-          boxShadow: 'var(--shadow-md)',
+          border: '1px solid rgba(141, 224, 195, 0.25)',
+          boxShadow: '0 12px 34px rgba(16, 46, 53, 0.18)',
           position: 'relative',
           overflow: 'hidden'
         }}
       >
+        {/* Subtle Floating Mint Particles */}
+        <span aria-hidden="true" style={{ position: 'absolute', top: '22%', right: '14%', width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#8DE0C3', animation: 'floatParticle 4.2s ease-in-out infinite', pointerEvents: 'none' }} />
+        <span aria-hidden="true" style={{ position: 'absolute', top: '58%', right: '24%', width: '4px', height: '4px', borderRadius: '50%', backgroundColor: '#A7F3D0', animation: 'floatParticle 5.5s ease-in-out infinite 1s', pointerEvents: 'none' }} />
+        <span aria-hidden="true" style={{ position: 'absolute', bottom: '20%', right: '9%', width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'rgba(141, 224, 195, 0.5)', animation: 'floatParticle 6s ease-in-out infinite 0.5s', pointerEvents: 'none' }} />
         <div style={{ position: 'relative', zIndex: 2 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
             <span style={{
