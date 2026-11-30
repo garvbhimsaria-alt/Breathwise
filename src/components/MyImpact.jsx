@@ -99,10 +99,9 @@ export default function MyImpact({ userProfile }) {
           <Leaf size={14} />
           Clean Transit & Urban Air Action
         </div>
-        <h1 style={{
-          fontSize: '1.85rem',
+        <h1 className="heading-gradient" style={{
+          fontSize: '2.05rem',
           fontWeight: 800,
-          color: '#102E35',
           letterSpacing: '-0.03em',
           lineHeight: 1.2
         }}>
@@ -120,11 +119,11 @@ export default function MyImpact({ userProfile }) {
         gap: '16px'
       }}>
         {/* Total CO2 Saved */}
-        <div className="card" style={{ padding: '22px', borderRadius: '20px' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase', marginBottom: '6px' }}>
+        <div className="card card-interactive" style={{ padding: '22px', borderRadius: '20px', borderLeft: '4px solid #0D9488' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
             Estimated CO2 Displaced
           </div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#102E35', lineHeight: 1.1 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.4rem', fontWeight: 800, color: '#102E35', lineHeight: 1.1 }}>
             {totalCo2SavedKg.toFixed(2)} <span style={{ fontSize: '1rem', fontWeight: 600, color: '#20464A' }}>kg</span>
           </div>
           <div style={{ fontSize: '0.75rem', color: '#065F46', marginTop: '6px', fontWeight: 600 }}>
@@ -133,11 +132,11 @@ export default function MyImpact({ userProfile }) {
         </div>
 
         {/* Estimated Particulate Avoided */}
-        <div className="card" style={{ padding: '22px', borderRadius: '20px' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase', marginBottom: '6px' }}>
+        <div className="card card-interactive" style={{ padding: '22px', borderRadius: '20px', borderLeft: '4px solid #059669' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
             Estimated Road PM Avoided
           </div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#20464A', lineHeight: 1.1 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.4rem', fontWeight: 800, color: '#20464A', lineHeight: 1.1 }}>
             {totalPmSavedG.toFixed(2)} <span style={{ fontSize: '1rem', fontWeight: 600, color: '#20464A' }}>grams</span>
           </div>
           <div style={{ fontSize: '0.75rem', color: '#6B878D', marginTop: '6px' }}>
@@ -146,11 +145,11 @@ export default function MyImpact({ userProfile }) {
         </div>
 
         {/* Sustainable Habit Streak */}
-        <div className="card" style={{ padding: '22px', borderRadius: '20px' }}>
-          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase', marginBottom: '6px' }}>
+        <div className="card card-interactive" style={{ padding: '22px', borderRadius: '20px', borderLeft: '4px solid #102E35' }}>
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
             Clean Commute Logs
           </div>
-          <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#065F46', lineHeight: 1.1 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.4rem', fontWeight: 800, color: '#065F46', lineHeight: 1.1 }}>
             {streakDays} <span style={{ fontSize: '1rem', fontWeight: 600, color: '#065F46' }}>trips</span>
           </div>
           <div style={{ fontSize: '0.75rem', color: '#6B878D', marginTop: '6px' }}>
@@ -160,7 +159,7 @@ export default function MyImpact({ userProfile }) {
       </div>
 
       {/* Transit Modes Comparative Matrix (Section 7 Requirement) */}
-      <div className="card" style={{ padding: '24px', borderRadius: '20px', backgroundColor: '#FFFFFF' }}>
+      <div className="card" style={{ padding: '24px', borderRadius: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#102E35' }}>
@@ -274,7 +273,7 @@ export default function MyImpact({ userProfile }) {
       }} className="impact-grid">
         
         {/* Left: Interactive Clean Trip Logger Form */}
-        <div className="card" style={{ padding: '24px', borderRadius: '20px', backgroundColor: '#FFFFFF' }}>
+        <div className="card" style={{ padding: '24px', borderRadius: '20px' }}>
           <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#102E35', marginBottom: '4px' }}>
             Log a Clean Choice Today
           </h3>
@@ -285,10 +284,10 @@ export default function MyImpact({ userProfile }) {
           <form onSubmit={handleAddLog} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {/* Mode selection buttons */}
             <div>
-              <label style={{ display: 'block', fontSize: '0.775rem', fontWeight: 700, color: '#102E35', marginBottom: '6px', textTransform: 'uppercase' }}>
+              <label htmlFor="mobility-mode-group" style={{ display: 'block', fontSize: '0.775rem', fontWeight: 700, color: '#102E35', marginBottom: '6px', textTransform: 'uppercase' }}>
                 Mode of Mobility
               </label>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+              <div id="mobility-mode-group" role="group" aria-label="Mode of mobility selection" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
                 {Object.keys(modeDetails).map((key) => {
                   const item = modeDetails[key];
                   const Icon = item.icon;
@@ -324,10 +323,11 @@ export default function MyImpact({ userProfile }) {
 
             {/* Commute Distance */}
             <div>
-              <label style={{ display: 'block', fontSize: '0.775rem', fontWeight: 700, color: '#102E35', marginBottom: '6px', textTransform: 'uppercase' }}>
+              <label htmlFor="trip-distance" style={{ display: 'block', fontSize: '0.775rem', fontWeight: 700, color: '#102E35', marginBottom: '6px', textTransform: 'uppercase' }}>
                 Distance Shifted (km)
               </label>
               <input
+                id="trip-distance"
                 type="number"
                 min="1"
                 max="100"
@@ -350,10 +350,11 @@ export default function MyImpact({ userProfile }) {
 
             {/* Optional Note */}
             <div>
-              <label style={{ display: 'block', fontSize: '0.775rem', fontWeight: 700, color: '#102E35', marginBottom: '6px', textTransform: 'uppercase' }}>
+              <label htmlFor="trip-note" style={{ display: 'block', fontSize: '0.775rem', fontWeight: 700, color: '#102E35', marginBottom: '6px', textTransform: 'uppercase' }}>
                 Trip Note (Optional)
               </label>
               <input
+                id="trip-note"
                 type="text"
                 placeholder="e.g. Took Metro Yellow Line to work"
                 value={noteText}
