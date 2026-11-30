@@ -32,12 +32,14 @@ export default function Navbar({
     <>
       {/* Desktop / Tablet Header */}
       <header style={{
-        backgroundColor: '#102E35',
-        borderBottom: '1px solid #20464A',
+        backgroundColor: 'rgba(16, 46, 53, 0.88)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderBottom: '1px solid rgba(141, 224, 195, 0.16)',
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        boxShadow: '0 4px 20px rgba(16, 46, 53, 0.15)'
+        boxShadow: '0 8px 30px rgba(16, 46, 53, 0.16)'
       }}>
         <div style={{
           maxWidth: '1200px',
@@ -139,7 +141,8 @@ export default function Navbar({
                     fontWeight: isActive ? 600 : 500,
                     color: isActive ? '#102E35' : '#E2ECE9',
                     backgroundColor: isActive ? '#8DE0C3' : 'transparent',
-                    transition: 'all 0.15s ease',
+                    boxShadow: isActive ? '0 0 14px rgba(141, 224, 195, 0.5)' : 'none',
+                    transition: 'all 0.2s ease',
                     position: 'relative'
                   }}
                 >

@@ -19,6 +19,33 @@ dotenv.config();                // loads .env from project root
 
 const app = express();
 
+// ── Security Headers Middleware ───────────────────────────────
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  next();
+});
+
+// ── Lightweight In-Memory Rate Limiter (no npm package needed) ─
+const rateLimitMap = new Map();
+function rateLimit(maxRequests, windowMs) {
+  return (req, res, next) => {
+    const key = req.ip || 'unknown';
+    const now = Date.now();
+    const entry = rateLimitMap.get(key) || { count: 0, start: now };
+    if (now - entry.start > windowMs) { entry.count = 0; entry.start = now; }
+    entry.count++;
+    rateLimitMap.set(key, entry);
+    if (entry.count > maxRequests) {
+      return res.status(429).json({ error: 'Too many requests. Please try again shortly.' });
+    }
+    next();
+  };
+}
+
 // Secure, configurable CORS
 const allowedOrigins = process.env.CLIENT_ORIGIN
   ? process.env.CLIENT_ORIGIN.split(',').map(s => s.trim())
@@ -45,8 +72,8 @@ app.get('/api/health', (_req, res) => {
 });
 
 // ── Routes ───────────────────────────────────────────────────
-app.use('/api/aqi', aqiRoutes);
-app.use('/api/assistant', assistantRoutes);
+app.use('/api/aqi',       rateLimit(60, 60_000), aqiRoutes);
+app.use('/api/assistant', rateLimit(30, 60_000), assistantRoutes);
 
 // ── Start ─────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;

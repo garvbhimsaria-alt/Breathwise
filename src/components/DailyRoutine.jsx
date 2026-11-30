@@ -161,13 +161,12 @@ export default function DailyRoutine({
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
       {/* Signature Feature Banner */}
-      <div style={{
-        backgroundColor: '#102E35',
+      <div className="shimmer-dark-banner" style={{
         borderRadius: '24px',
         padding: '28px',
         color: '#FFFFFF',
-        border: '1px solid #20464A',
-        boxShadow: '0 8px 30px rgba(16, 46, 53, 0.12)'
+        border: '1px solid rgba(141, 224, 195, 0.25)',
+        boxShadow: '0 12px 34px rgba(16, 46, 53, 0.16)'
       }}>
         <div style={{
           display: 'inline-flex',
@@ -209,9 +208,7 @@ export default function DailyRoutine({
       {/* Interactive Demonstration & Scenario Control Bar */}
       <div className="card" style={{
         padding: '22px 24px',
-        borderRadius: '20px',
-        backgroundColor: '#FFFFFF',
-        border: '1px solid #C5DDD7'
+        borderRadius: '20px'
       }}>
         <div style={{
           display: 'flex',
@@ -402,10 +399,11 @@ export default function DailyRoutine({
         }}>
           {/* Lifestyle / Occupation Selector */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', marginBottom: '6px', textTransform: 'uppercase' }}>
+            <label htmlFor="lifestyle-select" style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', marginBottom: '6px', textTransform: 'uppercase' }}>
               Lifestyle & Commute Profile
             </label>
             <select
+              id="lifestyle-select"
               value={simulatedLifestyle}
               onChange={(e) => setSimulatedLifestyle(e.target.value)}
               style={{
@@ -429,10 +427,10 @@ export default function DailyRoutine({
 
           {/* Wake-up Time Anchor */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', marginBottom: '6px', textTransform: 'uppercase' }}>
+            <label htmlFor="wakeup-time-group" style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', marginBottom: '6px', textTransform: 'uppercase' }}>
               Wake-Up Time (Re-anchors Schedule)
             </label>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div id="wakeup-time-group" role="group" aria-label="Wake-up time selection" style={{ display: 'flex', gap: '6px' }}>
               {['05:30', '06:30', '07:30', '08:30'].map((time) => (
                 <button
                   key={time}
@@ -458,10 +456,10 @@ export default function DailyRoutine({
 
           {/* Home Setup */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', marginBottom: '6px', textTransform: 'uppercase' }}>
+            <label htmlFor="purifier-group" style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#6B878D', marginBottom: '6px', textTransform: 'uppercase' }}>
               Home Purifier Infrastructure
             </label>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div id="purifier-group" role="group" aria-label="Home purifier setup" style={{ display: 'flex', gap: '6px' }}>
               {[
                 { label: 'Has Air Purifier', val: true },
                 { label: 'No Purifier (Affordable Setup)', val: false }
@@ -557,9 +555,10 @@ export default function DailyRoutine({
           position: 'absolute',
           top: '30px',
           bottom: '30px',
-          left: '27px',
-          width: '2px',
-          backgroundColor: '#C5DDD7',
+          left: '26px',
+          width: '3px',
+          borderRadius: '9999px',
+          background: 'linear-gradient(180deg, #8DE0C3 0%, #20464A 55%, #C5DDD7 100%)',
           zIndex: 1
         }} className="timeline-connector-line" />
 
@@ -610,9 +609,8 @@ export default function DailyRoutine({
                   gap: '20px',
                   padding: '24px',
                   borderRadius: '20px',
-                  backgroundColor: '#FFFFFF',
                   border: `1.5px solid ${cardBorder}`,
-                  boxShadow: 'var(--shadow-sm)'
+                  borderLeft: `4px solid ${iconColor}`
                 }}
               >
                 {/* Left Timeline Indicator Icon */}
@@ -626,7 +624,7 @@ export default function DailyRoutine({
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  boxShadow: '0 4px 12px rgba(16, 46, 53, 0.05)'
+                  boxShadow: `0 0 18px ${iconColor}28, 0 4px 12px rgba(16, 46, 53, 0.06)`
                 }}>
                   <Icon size={24} color={iconColor} />
                 </div>

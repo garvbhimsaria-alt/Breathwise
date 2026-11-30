@@ -42,15 +42,23 @@ export default function IndoorGuide({ currentCity }) {
     AlertTriangle: AlertTriangle
   };
 
+  const categoryThemes = {
+    ventilation: { accent: '#0D9488', iconBg: 'rgba(13, 148, 136, 0.12)' },
+    cooking: { accent: '#EA580C', iconBg: 'rgba(234, 88, 12, 0.12)' },
+    cleaning: { accent: '#0284C7', iconBg: 'rgba(2, 132, 199, 0.12)' },
+    purifiers: { accent: '#7C3AED', iconBg: 'rgba(124, 58, 237, 0.12)' },
+    affordable: { accent: '#059669', iconBg: 'rgba(5, 150, 105, 0.12)' },
+    sources: { accent: '#D97706', iconBg: 'rgba(217, 119, 6, 0.12)' }
+  };
+
   return (
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       
       {/* Header */}
       <div>
-        <h1 style={{
-          fontSize: '1.85rem',
+        <h1 className="heading-gradient" style={{
+          fontSize: '2.05rem',
           fontWeight: 800,
-          color: '#102E35',
           letterSpacing: '-0.03em',
           lineHeight: 1.2
         }}>
@@ -75,13 +83,16 @@ export default function IndoorGuide({ currentCity }) {
 
       {/* Low-Cost & Non-Purifier Highlight Banner */}
       <div style={{
-        backgroundColor: '#EBF8F4',
-        border: '1.5px solid #8DE0C3',
+        backgroundColor: 'rgba(235, 248, 244, 0.78)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        border: '1.5px solid rgba(141, 224, 195, 0.75)',
         borderRadius: '20px',
         padding: '20px 24px',
         display: 'flex',
         alignItems: 'flex-start',
-        gap: '16px'
+        gap: '16px',
+        boxShadow: '0 6px 24px rgba(16, 46, 53, 0.06)'
       }}>
         <div style={{
           width: '44px',
@@ -143,19 +154,19 @@ export default function IndoorGuide({ currentCity }) {
       }}>
         {filteredCards.map((card) => {
           const Icon = iconMap[card.icon] || Wind;
+          const theme = categoryThemes[card.category] || { accent: '#20464A', iconBg: 'rgba(32, 70, 74, 0.12)' };
 
           return (
             <div 
               key={card.id}
-              className="card"
+              className="card card-interactive"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 padding: '24px',
                 borderRadius: '20px',
-                backgroundColor: '#FFFFFF',
-                boxShadow: 'var(--shadow-sm)'
+                borderLeft: `4px solid ${theme.accent}`
               }}
             >
               <div>
@@ -170,13 +181,13 @@ export default function IndoorGuide({ currentCity }) {
                     width: '42px',
                     height: '42px',
                     borderRadius: '12px',
-                    backgroundColor: '#F3F8F6',
-                    border: '1px solid #E2ECE9',
+                    backgroundColor: theme.iconBg,
+                    border: `1px solid ${theme.accent}33`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <Icon size={20} color="#20464A" />
+                    <Icon size={20} color={theme.accent} />
                   </div>
 
                   <span style={{

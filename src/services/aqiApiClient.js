@@ -178,15 +178,12 @@ export function pickBestStation(apiResponse) {
     if (aggregate) return aggregate;
   }
 
-  // Prefer stations that actually have an overall AQI (a nearer station without one is skipped)
-  const withAqi = stations.filter(s => s.aqi !== null && s.aqi !== undefined);
-  const pool = withAqi.length > 0 ? withAqi : stations;
-
   // Sort by priority:
   // 1. Shortest known distance (stations without distance are placed after those with distance)
   // 2. AQI availability (prefer stations with a computed AQI)
   // 3. Pollutant count (more pollutants measured is better)
   // 4. Freshness (lower ageMinutes is fresher)
+  const pool = stations;
   pool.sort((a, b) => {
     const aHasDist = a.distanceKm !== null && a.distanceKm !== undefined;
     const bHasDist = b.distanceKm !== null && b.distanceKm !== undefined;
