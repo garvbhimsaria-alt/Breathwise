@@ -275,10 +275,51 @@ export function stationToCityFormat(station, baseCity) {
   };
 }
 
+function parseOpenMeteoResponse(json) {
+  const now = json?.current?.time;
+  const hourPrefix = typeof now === 'string' ? now.slice(0, 13) : null;
+  const hourIndex = Array.isArray(json?.hourly?.time) && hourPrefix
+    ? json.hourly.time.findIndex((t) => typeof t === 'string' && t.startsWith(hourPrefix))
+    : -1;
+  return {
+    provider: 'Open-Meteo',
+    temperature: json?.current?.temperature_2m ?? null,
+    humidity: json?.current?.relative_humidity_2m ?? null,
+    windSpeed: json?.current?.wind_speed_10m ?? null,
+    windDirection: json?.current?.wind_direction_10m ?? null,
+    boundaryLayerHeight: hourIndex >= 0 ? (json.hourly.boundary_layer_height?.[hourIndex] ?? null) : null,
+    visibility: hourIndex >= 0 ? (json.hourly.visibility?.[hourIndex] ?? null) : null,
+    observedAt: now || null
+  };
+}
+
 export async function fetchWeather(lat, lon) {
+  const numLat = Number(lat);
+  const numLon = Number(lon);
+  if (!Number.isFinite(numLat) || !Number.isFinite(numLon)) return null;
+
+  // 1. Try backend proxy first
   try {
-    const response = await fetchJson(`${API_BASE}/weather?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`, 12000);
-    if (!response.ok) return null;
-    return await response.json();
+    const response = await fetchJson(`${API_BASE}/weather?lat=${encodeURIComponent(numLat)}&lon=${encodeURIComponent(numLon)}`, 8000);
+    if (response.ok) {
+      const data = await response.json();
+      if (data && data.temperature !== undefined) return data;
+    }
+  } catch { /* fall through to direct Open-Meteo fallback */ }
+
+  // 2. Direct keyless Open-Meteo fallback (CORS-enabled, avoids shared backend IP rate limits)
+  try {
+    const params = new URLSearchParams({
+      latitude: String(numLat),
+      longitude: String(numLon),
+      current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m',
+      hourly: 'boundary_layer_height,visibility',
+      forecast_days: '1',
+      timezone: 'auto'
+    });
+    const directRes = await fetchJson(`https://api.open-meteo.com/v1/forecast?${params.toString()}`, 10000);
+    if (!directRes.ok) return null;
+    const json = await directRes.json();
+    return parseOpenMeteoResponse(json);
   } catch { return null; }
 }

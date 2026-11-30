@@ -79,8 +79,29 @@ export function useLiveAqi(demoCity) {
       || null;
 
     // 3. Fetch real data
-    // For geo stations that already have live data embedded, use them directly
+    // For geo stations that already have live data embedded, use them directly (still fetch weather if missing)
     if (isGeoStation && cityObj?.isLiveData && cityObj?.aqi != null) {
+      const geoCoords = coords || cityObj.liveStationCoords;
+      if (geoCoords && (cityObj.temp === null || cityObj.temp === undefined)) {
+        const weather = await fetchWeather(geoCoords.lat, geoCoords.lon);
+        if (myRequestId !== requestIdRef.current) return;
+        if (weather) {
+          setLiveCity({
+            ...cityObj,
+            temp: weather.temperature,
+            humidity: weather.humidity,
+            windSpeed: weather.windSpeed,
+            windDirection: weather.windDirection,
+            boundaryLayerHeight: weather.boundaryLayerHeight,
+            visibility: weather.visibility,
+            weatherProvider: weather.provider,
+            weatherObservedAt: weather.observedAt
+          });
+          setDataMode('live');
+          setLastFetchError(null);
+          return;
+        }
+      }
       setLiveCity(cityObj);
       setDataMode('live');
       setLastFetchError(null);
