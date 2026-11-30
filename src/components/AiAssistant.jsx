@@ -217,7 +217,7 @@ isSendingRef.current = true;
   };
 
   return (
-    <div className="animate-fade-in" style={{
+    <div className="animate-fade-in ai-chat-shell" style={{
       display: 'flex',
       flexDirection: 'column',
       height: 'calc(100vh - 180px)',
@@ -232,7 +232,7 @@ isSendingRef.current = true;
       overflow: 'hidden'
     }}>
       {/* Chat Header */}
-      <div className="shimmer-dark-banner" style={{
+      <div className="shimmer-dark-banner ai-chat-header" style={{
         padding: '16px 20px',
         borderBottom: '1px solid rgba(141, 224, 195, 0.2)',
         color: '#FFFFFF',
@@ -730,6 +730,18 @@ isSendingRef.current = true;
           </div>
         )}
       </form>
+      <style>{`
+        @media (max-width: 768px) {
+          .ai-chat-shell {
+            height: calc(100dvh - 170px) !important;
+            min-height: 400px !important;
+            border-radius: 18px !important;
+          }
+          .ai-chat-header {
+            padding: 12px 14px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }

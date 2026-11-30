@@ -21,26 +21,26 @@ import {
 
 // City name mapping for API queries (demo city id → real city name)
 const CITY_QUERY_MAP = {
-  'delhi':     'Delhi',
-  'mumbai':    'Mumbai',
+  'delhi': 'Delhi',
+  'mumbai': 'Mumbai',
   'bengaluru': 'Bengaluru',
-  'kolkata':   'Kolkata',
-  'chennai':   'Chennai',
+  'kolkata': 'Kolkata',
+  'chennai': 'Chennai',
   'hyderabad': 'Hyderabad',
-  'pune':      'Pune',
-  'lucknow':   'Lucknow'
+  'pune': 'Pune',
+  'lucknow': 'Lucknow'
 };
 
 // Approximate coordinates for Indian demo cities (for OpenAQ nearby search)
 const CITY_COORDS = {
-  'delhi':     { lat: 28.6139, lon: 77.2090 },
-  'mumbai':    { lat: 19.0760, lon: 72.8777 },
+  'delhi': { lat: 28.6139, lon: 77.2090 },
+  'mumbai': { lat: 19.0760, lon: 72.8777 },
   'bengaluru': { lat: 12.9716, lon: 77.5946 },
-  'kolkata':   { lat: 22.5726, lon: 88.3639 },
-  'chennai':   { lat: 13.0827, lon: 80.2707 },
+  'kolkata': { lat: 22.5726, lon: 88.3639 },
+  'chennai': { lat: 13.0827, lon: 80.2707 },
   'hyderabad': { lat: 17.3850, lon: 78.4867 },
-  'pune':      { lat: 18.5204, lon: 73.8567 },
-  'lucknow':   { lat: 26.8467, lon: 80.9462 }
+  'pune': { lat: 18.5204, lon: 73.8567 },
+  'lucknow': { lat: 26.8467, lon: 80.9462 }
 };
 
 const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // Auto-refresh every 10 minutes
@@ -50,9 +50,9 @@ const REFRESH_INTERVAL_MS = 10 * 60 * 1000; // Auto-refresh every 10 minutes
  * @returns {{ liveCity, dataMode, backendStatus, lastFetchError, refreshLiveData }}
  */
 export function useLiveAqi(demoCity) {
-  const [dataMode, setDataMode]       = useState('loading');  // 'loading' | 'live' | 'demo' | 'error'
+  const [dataMode, setDataMode] = useState('loading');  // 'loading' | 'live' | 'demo' | 'error'
   const [backendStatus, setBackendStatus] = useState(null);
-  const [liveCity, setLiveCity]       = useState(null);
+  const [liveCity, setLiveCity] = useState(null);
   const [lastFetchError, setLastFetchError] = useState(null);
   const refreshTimerRef = useRef(null);
   const requestIdRef = useRef(0); // ignore responses from an older, superseded request
@@ -61,7 +61,7 @@ export function useLiveAqi(demoCity) {
     const myRequestId = ++requestIdRef.current;
     // 1. Health check runs alongside the data request for status display only.
     //    It no longer blocks live data (a missing /api/health route must not force demo mode).
-    checkBackendHealth().then(setBackendStatus).catch(() => {});
+    checkBackendHealth().then(setBackendStatus).catch(() => { });
 
     // 2. Determine query parameters
     const cityId = cityObj?.id || 'delhi';

@@ -185,7 +185,14 @@ a {
 
 @media (max-width: 768px) {
   .main-content {
-    padding: 20px 14px 100px 14px;
+    padding: 18px 14px calc(92px + env(safe-area-inset-bottom, 0px)) 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 16px;
+    border-radius: 16px;
   }
 }
 

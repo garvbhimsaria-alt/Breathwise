@@ -41,7 +41,7 @@ export default function Navbar({
         zIndex: 50,
         boxShadow: '0 8px 30px rgba(16, 46, 53, 0.16)'
       }}>
-        <div style={{
+        <div className="navbar-inner" style={{
           maxWidth: '1200px',
           margin: '0 auto',
           padding: '0 20px',
@@ -91,7 +91,7 @@ export default function Navbar({
                 gap: '6px'
               }}>
                 BreatheWise
-                <span style={{
+                <span className="brand-version-badge" style={{
                   fontSize: '0.625rem',
                   padding: '2px 6px',
                   backgroundColor: 'rgba(141, 224, 195, 0.2)',
@@ -103,7 +103,7 @@ export default function Navbar({
                   v1.0
                 </span>
               </div>
-              <div style={{ 
+              <div className="brand-tagline" style={{ 
                 fontSize: '0.725rem', 
                 color: '#8DE0C3', 
                 fontWeight: 500,
@@ -255,7 +255,7 @@ export default function Navbar({
         backgroundColor: '#102E35',
         borderTop: '1px solid #20464A',
         zIndex: 50,
-        padding: '8px 6px 12px 6px',
+        padding: '8px 6px calc(10px + env(safe-area-inset-bottom, 0px)) 6px',
         display: 'none',
         justifyContent: 'space-around',
         boxShadow: '0 -4px 15px rgba(0, 0, 0, 0.2)'
@@ -300,6 +300,17 @@ export default function Navbar({
             display: flex !important;
           }
           .profile-name-text {
+            display: none !important;
+          }
+        }
+        @media (max-width: 520px) {
+          .navbar-inner {
+            padding: 0 12px !important;
+            height: 62px !important;
+            gap: 8px !important;
+          }
+          .brand-tagline,
+          .brand-version-badge {
             display: none !important;
           }
         }

@@ -228,14 +228,14 @@ export function stationToCityFormat(station, baseCity) {
     name: baseCity?.name || station.city || station.station,
 
     // Real data fields
-    aqi:  station.aqi,                              // may be null
+    aqi: station.aqi,                              // may be null
     pm25: station.pollutants?.pm25 ?? null,
     pm10: station.pollutants?.pm10 ?? null,
-    no2:  station.pollutants?.no2  ?? null,
-    o3:   station.pollutants?.o3   ?? null,
-    so2:  station.pollutants?.so2  ?? null,
-    co:   station.pollutants?.co   ?? null,
-    nh3:  station.pollutants?.nh3  ?? null,
+    no2: station.pollutants?.no2 ?? null,
+    o3: station.pollutants?.o3 ?? null,
+    so2: station.pollutants?.so2 ?? null,
+    co: station.pollutants?.co ?? null,
+    nh3: station.pollutants?.nh3 ?? null,
 
     // Units
     pollutantUnits: station.pollutantUnits || {},
@@ -253,21 +253,21 @@ export function stationToCityFormat(station, baseCity) {
       ? station.dominantPollutant.toUpperCase().replace('PM25', 'PM2.5')
       : baseCity?.primaryPollutant || 'PM2.5',
     lastUpdated: station.freshness?.label || 'Unknown',
-    dataSource:  station.provider || 'Live Data',
-    dataType:    station.dataType || 'live_measurement',
+    dataSource: station.provider || 'Live Data',
+    dataType: station.dataType || 'live_measurement',
 
     // Live data flags (used by components to show/hide banners)
-    isLiveData:          true,
-    liveStation:         station.station,
-    liveStationCoords:   station.coordinates,
-    liveDistanceKm:      station.distanceKm,
-    liveFreshness:       station.freshness,
-    liveAqiLabel:        station.aqiLabel,
-    liveAttribution:     station.attribution,
-    liveIsCpcb:          station.isCpcbSource,
+    isLiveData: true,
+    liveStation: station.station,
+    liveStationCoords: station.coordinates,
+    liveDistanceKm: station.distanceKm,
+    liveFreshness: station.freshness,
+    liveAqiLabel: station.aqiLabel,
+    liveAttribution: station.attribution,
+    liveIsCpcb: station.isCpcbSource,
     liveMeasurementTime: station.measurementTimestamp,
-    liveSubIndices:      station.subIndices || null,
-    livePollutantCount:  station.pollutantCount,
+    liveSubIndices: station.subIndices || null,
+    livePollutantCount: station.pollutantCount,
     averagingPeriodNote: station.averagingPeriodNote || null
   };
 }

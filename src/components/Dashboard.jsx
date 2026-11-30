@@ -256,7 +256,7 @@ export default function Dashboard({
 
       {/* Hero AQI Status Card */}
       <div 
-        className="card"
+        className="card dashboard-hero-card"
         style={{
           borderLeft: `6px solid ${aqiResult.color}`,
           borderRadius: '24px',
@@ -815,7 +815,16 @@ export default function Dashboard({
         @media (max-width: 768px) {
           .aqi-hero-grid {
             grid-template-columns: 1fr !important;
-            gap: 20px !important;
+            gap: 18px !important;
+          }
+        }
+        @media (max-width: 640px) {
+          .dashboard-hero-card {
+            padding: 18px !important;
+            border-radius: 18px !important;
+          }
+          .heading-gradient {
+            font-size: 1.55rem !important;
           }
         }
       `}</style>

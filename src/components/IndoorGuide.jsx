@@ -149,8 +149,8 @@ export default function IndoorGuide({ currentCity }) {
       {/* Guide Cards Grid */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-        gap: '20px'
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+        gap: '16px'
       }}>
         {filteredCards.map((card) => {
           const Icon = iconMap[card.icon] || Wind;

@@ -161,7 +161,7 @@ export default function ProfileModal({
             <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: '#102E35', marginBottom: '6px' }}>
               Primary Commute Mode
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginBottom: '10px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(95px, 1fr))', gap: '8px', marginBottom: '10px' }}>
               {[
                 { id: 'metro', label: 'Metro / Train' },
                 { id: 'bus', label: 'Bus' },
@@ -248,7 +248,7 @@ export default function ProfileModal({
             <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 700, color: '#102E35', marginBottom: '6px' }}>
               Home Air Infrastructure
             </label>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(95px, 1fr))', gap: '8px' }}>
               {[
                 { val: true, label: 'HEPA Air Purifier' },
                 { val: false, label: 'No Purifier' },

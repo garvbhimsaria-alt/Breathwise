@@ -265,7 +265,7 @@ export default function OnboardingModal({
                 <label style={{ display: 'block', fontSize: '0.825rem', fontWeight: 600, color: '#102E35', marginBottom: '6px' }}>
                   Do you currently have a HEPA Air Purifier at home?
                 </label>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(95px, 1fr))', gap: '8px' }}>
                   {[
                     { val: true, label: 'Yes, in use' },
                     { val: false, label: 'No, not yet' },

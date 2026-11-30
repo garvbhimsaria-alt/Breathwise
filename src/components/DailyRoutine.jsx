@@ -603,7 +603,7 @@ export default function DailyRoutine({
             return (
               <div 
                 key={step.id} 
-                className="card card-interactive"
+                className="card card-interactive routine-step-card"
                 style={{
                   display: 'flex',
                   gap: '20px',
@@ -820,6 +820,11 @@ export default function DailyRoutine({
         @media (max-width: 640px) {
           .timeline-connector-line {
             display: none !important;
+          }
+          .routine-step-card {
+            flex-direction: column !important;
+            gap: 12px !important;
+            padding: 16px !important;
           }
         }
       `}</style>
